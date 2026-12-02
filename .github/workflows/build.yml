@@ -1,0 +1,16 @@
+name: EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyinstaller uiautomation pycaw pillow
+      - run: pyinstaller --onefile --noconsole --name CallIsland --collect-all uiautomation --collect-all comtypes --collect-all pycaw --hidden-import PIL._tkinter_finder island.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CallIsland
+          path: dist/CallIsland.exe
